@@ -956,6 +956,14 @@ function calcXP() {
 // ---------------------------------------------------------------------
 async function ensureProfile(name) {
   const clean = name.trim();
+  try {
+    const rpcRes = await dbFetch("rpc/login_or_create_profile", {
+      method: "POST",
+      body: JSON.stringify({ p_username: clean })
+    });
+    if (rpcRes && rpcRes.id) return rpcRes;
+  } catch (e) {}
+
   const existing = await dbFetch(`profiles?username=eq.${encodeURIComponent(clean)}&select=*`);
   if (existing && existing.length > 0) {
     await dbFetch(`profiles?id=eq.${existing[0].id}`, {
@@ -1164,6 +1172,7 @@ async function boot() {
   document.getElementById("login").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
   document.getElementById("hello").textContent = "Hi, " + user;
+  show("home");
 
   // Render immediately from built-in / cached state
   renderAll();
