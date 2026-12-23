@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>NSS | The 100/100 Study Quest</title>
+<style>
+:root{
+  --navy:#101b35;
+  --navy2:#172747;
+  --teal:#39c6b0;
+  --teal-dark:#127d6d;
+  --mint:#b9f1df;
+  --coral:#ff806f;
+  --gold:#f4c96b;
+  --paper:#f5f6f3;
+  --ink:#17243a;
+  --muted:#66758c;
+  --white:#fff;
+  --line:#e3e8ee;
+  --shadow:0 18px 50px rgba(16,27,53,.09);
+  --shadow-sm:0 6px 20px rgba(23,39,71,.06);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;transition:transform .16s ease,background .18s ease,box-shadow .18s ease,opacity .18s ease}
+button:active{transform:scale(.98)}
+.hidden{display:none!important}
+.shell{max-width:1180px;margin:auto;padding:24px 22px 48px}
+
+/* Top Navigation */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:13px 22px;
+  background:rgba(16,27,53,.96);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 8px 28px rgba(11,23,53,.18);
+}
+.brand{font-weight:900;letter-spacing:.06em;font-size:.98rem;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.brand span{color:var(--teal)}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{
+  background:transparent;
+  color:#d7e1ef;
+  padding:8px 13px;
+  border-radius:11px;
+  font-size:.87rem;
+  font-weight:600;
+}
+.nav button:hover{background:#ffffff16;color:#fff}
+.nav button.active{background:#ffffff22;color:#fff}
+.userbar{display:flex;align-items:center;gap:10px;font-size:.88rem;white-space:nowrap}
+.xp-chip{
+  background:rgba(244,201,107,.16);
+  color:#f9d783;
+  padding:5px 10px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:.82rem;
+}
+.signout-btn{
+  background:#ffffff14;
+  color:#d7e1ef;
+  padding:6px 10px;
+  border-radius:9px;
+  font-size:.78rem;
+  font-weight:600;
+}
+.signout-btn:hover{background:#ffffff28;color:#fff}
+
+/* Mobile Bottom Nav */
+.bottom-nav{
+  display:none;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:rgba(16,27,53,.98);
+  backdrop-filter:blur(10px);
+  border-top:1px solid #ffffff1a;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  z-index:25;
+  justify-content:space-around;
+}
+.bottom-nav button{
+  background:transparent;
+  color:#b9c8dc;
+  font-size:.74rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+}
+.bottom-nav button span{font-size:1.05rem;line-height:1}
+.bottom-nav button.active{color:var(--teal);background:#ffffff12}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(circle at 82% 20%,rgba(57,198,176,.28) 0,transparent 34%),
+    radial-gradient(circle at 12% 85%,rgba(244,201,107,.12) 0,transparent 30%),
+    linear-gradient(135deg,#101b35,#1f3d5a 68%,#186f66);
+  color:#fff;
+  border-radius:28px;
+  padding:clamp(28px,5vw,58px);
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hero:after{
+  content:"✦";
+  position:absolute;
+  right:6%;
+  bottom:-72px;
+  font-size:260px;
+  color:#ffffff0c;
+  transform:rotate(-15deg);
+  pointer-events:none;
+}
+.eyebrow,.tagline{
+  font-size:.75rem;
+  letter-spacing:.18em;
+  font-weight:800;
+  color:var(--mint);
+  text-transform:uppercase;
+}
+.hero h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(2.25rem,5.4vw,4.5rem);
+  line-height:1.04;
+  max-width:720px;
+  margin:14px 0 16px;
+  letter-spacing:-.01em;
+}
+.hero p{max-width:650px;color:#dceaf0;font-size:1.04rem;margin:0 0 22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Buttons */
+.btn{
+  background:var(--teal);
+  color:#072a30;
+  font-weight:800;
+  padding:12px 19px;
+  border-radius:13px;
+  box-shadow:0 8px 20px rgba(57,198,176,.32);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn.alt{background:var(--coral);color:#321717;box-shadow:0 8px 18px rgba(255,128,111,.28)}
+.btn.ghost{background:#e7f6f1;color:#11685b;box-shadow:none}
+.btn.ghost:hover{background:#d7efe7}
+.btn.outline{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.22)}
+.btn.outline:hover{background:rgba(255,255,255,.2)}
+.btn.dark{background:var(--navy);color:#fff;box-shadow:none}
+.btn.sm{padding:8px 13px;font-size:.84rem;border-radius:10px}
+
+/* Sections & Layout */
+.section{margin:28px 0;animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:15px}
+.section-head h2{font-family:Georgia,serif;font-size:clamp(1.6rem,3vw,2rem);margin:0;line-height:1.15}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.94rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+
+/* Cards */
+.card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:21px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover{box-shadow:0 12px 28px rgba(23,39,71,.08)}
+.card h3{margin:6px 0 8px}
+.metric{font-size:2.05rem;font-weight:900;color:var(--navy);line-height:1.15;margin:4px 0}
+.small{font-size:.85rem;color:var(--muted)}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border-radius:999px;
+  padding:4px 11px;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  background:#e6f7f2;
+  color:#127160;
+}
+.pill.gold{background:#fef5dc;color:#996508}
+.pill.blue{background:#eaf2fd;color:#2758a0}
+.pill.rose{background:#fdeee9;color:#a44435}
+.progress{height:11px;border-radius:99px;background:#e8edf2;overflow:hidden;margin-top:10px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#75dbc0);border-radius:99px;transition:width .38s ease}
+.xp{color:#9f6800;font-weight:900}
+.quote{font:italic 1.14rem/1.55 Georgia,serif;color:#4a5f75;border-left:4px solid var(--gold);padding:10px 16px;margin:16px 0;background:#fcfbf6;border-radius:0 12px 12px 0}
+.streak{font-size:1.35rem;display:flex;align-items:center;gap:8px}
+
+/* Subject Cards */
+.subject{
+  border-radius:20px;
+  padding:20px;
+  color:#fff;
+  min-height:164px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  text-align:left;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 10px 26px rgba(16,27,53,.12);
+}
+.subject:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,27,53,.18)}
+.subject:after{position:absolute;right:12px;bottom:-22px;font-size:94px;opacity:.14;pointer-events:none;font-family:Georgia,serif}
+.subject.physics{background:linear-gradient(135deg,#275a70,#162f4b)}.subject.physics:after{content:"∑"}
+.subject.math{background:linear-gradient(135deg,#61508d,#2a305b)}.subject.math:after{content:"π"}
+.subject.english{background:linear-gradient(135deg,#be6656,#6f3a50)}.subject.english:after{content:"Aa"}
+.subject.nepali{background:linear-gradient(135deg,#338573,#164b54)}.subject.nepali:after{content:"अ"}
+.subject h3{margin:0 0 6px;font:bold 1.4rem Georgia,serif}
+.subject p{margin:0;color:#eef6f8;font-size:.88rem;max-width:92%}
+.subject .open-tag{font-size:.76rem;font-weight:700;opacity:.85;margin-top:12px}
+
+/* Day Journey */
+.daytabs{display:flex;gap:8px;overflow:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.daytabs button{
+  white-space:nowrap;
+  padding:9px 14px;
+  border-radius:12px;
+  background:#e7ecf1;
+  color:#35435a;
+  font-weight:800;
+  font-size:.85rem;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.daytabs button .badge{
+  background:rgba(16,27,53,.09);
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:800;
+}
+.daytabs button.active{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(16,27,53,.2)}
+.daytabs button.active .badge{background:rgba(57,198,176,.26);color:var(--mint)}
+.daytabs button.done .badge{background:#daf5e9;color:#117250}
+.daytabs button.active.done .badge{background:var(--teal);color:#06292f}
+
+.daypanel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+.daypanel h3{font:bold 1.65rem/1.25 Georgia,serif;margin:8px 0 6px}
+.schedule{
+  display:grid;
+  grid-template-columns:112px 1fr;
+  gap:14px;
+  margin:12px 0;
+  padding:14px 16px;
+  background:#f7f9fa;
+  border-radius:14px;
+  border-left:4px solid var(--teal);
+  transition:background .15s;
+}
+.schedule:hover{background:#f0f6f5}
+.time{font-weight:900;color:#127361;font-size:.86rem}
+.schedule p{margin:0;font-size:.94rem;color:#2c3b50}
+
+.checkrow{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:12px 10px;
+  border-bottom:1px solid #edf0f3;
+  border-radius:10px;
+  transition:background .15s;
+}
+.checkrow:hover{background:#f8fbfa}
+.checkrow input{accent-color:#159b83;width:20px;height:20px;margin-top:3px;flex:none;cursor:pointer}
+.checkrow label{cursor:pointer;flex:1}
+.checkrow strong{display:block;font-size:.95rem;transition:color .18s}
+.checkrow.checked strong{text-decoration:line-through;color:#748599}
+.checkrow small{color:var(--muted)}
+
+.note-box{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.note-box textarea{
+  width:100%;
+  min-height:92px;
+  resize:vertical;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fafbfc;
+  color:var(--ink);
+  font-size:.93rem;
+  outline:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+.note-box textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(57,198,176,.16);background:#fff}
+
+/* Subject Guides */
+.guide-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filter-bar{display:flex;gap:7px;flex-wrap:wrap}
+.filter-btn{
+  background:#e9edf1;
+  color:#38475d;
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:800;
+}
+.filter-btn.active{background:var(--navy);color:#fff}
+.search-input{
+  padding:9px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  min-width:230px;
+  outline:none;
+  font-size:.9rem;
+}
+.search-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(57,198,176,.16)}
+.guide-list{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.lesson{padding:20px;display:flex;flex-direction:column;gap:6px}
+.lesson h3{margin:4px 0 2px;font-size:1.12rem;color:var(--navy)}
+.lesson p{margin:0;color:#45566b;font-size:.93rem;line-height:1.65}
+
+/* Practice Lab */
+.quiz-progress{height:7px;background:#eaf0f4;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.quiz-progress>i{display:block;height:100%;background:var(--teal);transition:width .3s ease}
+.quizq b{display:block;margin-bottom:10px;font-size:.98rem;color:var(--navy)}
+.quizq button{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#f4f7f9;
+  border:1px solid #e1e7ed;
+  border-radius:11px;
+  padding:10px 13px;
+  margin:7px 0;
+  color:var(--ink);
+  font-weight:500;
+}
+.quizq button:hover:not(:disabled){background:#eaf2f3;border-color:#bfd8d4}
+.quizq button.correct{background:#dff7eb;border-color:#5ec496;color:#0e5736;font-weight:700}
+.quizq button.wrong{background:#ffe9e4;border-color:#f09486;color:#7f251b;font-weight:700}
+.explain-box{background:#f7faf9;border-left:3px solid var(--teal);padding:9px 12px;border-radius:0 9px 9px 0;margin:10px 0;font-size:.87rem;color:#2c4252}
+
+.flash-wrap{perspective:1000px;margin:12px 0}
+.flash{
+  background:linear-gradient(145deg,#fff,#e8f8f3);
+  border:1px solid #cbe9df;
+  border-radius:20px;
+  padding:26px 22px;
+  min-height:185px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .28s ease,background .25s ease,border-color .25s ease;
+  user-select:none;
+}
+.flash:hover{transform:translateY(-2px);border-color:#9dd7c6}
+.flash.flipped{background:linear-gradient(145deg,#101b35,#1b3b57);color:#fff;border-color:#264c6e}
+.flash .flash-label{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.flash strong{font:bold 1.32rem/1.4 Georgia,serif}
+.flash-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.resource-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin:8px 0;
+  color:var(--navy);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.9rem;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.resource-link:hover{background:#f2faf8;border-color:#b7dfd5;transform:translateX(2px)}
+.resource-link span{color:var(--teal-dark);font-weight:800}
+
+.mutedbox{
+  background:#fff8e6;
+  border:1px solid #f0dc9e;
+  padding:15px 18px;
+  border-radius:15px;
+  color:#664f16;
+  font-size:.91rem;
+}
+.footer{text-align:center;padding:30px 10px 20px;color:var(--muted);font-size:.82rem}
+
+/* Login */
+.login{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(57,198,176,.32),transparent 34%),
+    radial-gradient(circle at 82% 88%,rgba(244,201,107,.16),transparent 32%),
+    linear-gradient(135deg,#101b35,#1b655e);
+}
+.loginbox{
+  background:#fff;
+  border-radius:26px;
+  padding:34px 30px;
+  width:min(440px,100%);
+  box-shadow:0 28px 80px rgba(0,0,0,.3);
+}
+.loginbox h1{font:bold 2.2rem/1.08 Georgia,serif;margin:8px 0 10px;color:var(--navy)}
+.loginbox label{font-weight:700;font-size:.88rem;color:var(--navy)}
+.loginbox input{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin:7px 0 16px;
+  outline:none;
+  font-size:1rem;
+  transition:border-color .18s,box-shadow .18s;
+}
+.loginbox input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(57,198,176,.18)}
+.login-err{color:#b43528;font-size:.85rem;margin:-8px 0 12px;min-height:1.1em}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:var(--navy);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:13px;
+  box-shadow:0 12px 32px rgba(10,20,40,.28);
+  z-index:40;
+  font-size:.88rem;
+  font-weight:600;
+  animation:fadeUp .2s ease;
+}
+
+@media(max-width:960px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .guide-list{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+  .grid{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .nav{display:none}
+  .bottom-nav{display:flex}
+  .shell{padding:16px 14px 92px}
+  .toast{bottom:78px;right:14px;left:14px;text-align:center}
+  .topbar{padding:12px 14px}
+}
+@media(max-width:560px){
+  .grid,.grid-4{grid-template-columns:1fr}
+  .schedule{grid-template-columns:1fr;gap:4px}
+  .hero{min-height:0;padding:26px 20px}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .userbar .hello-text{display:none}
+  .search-input{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+  <div class="loginbox">
+    <div class="eyebrow" style="color:#14806e">National School of Sciences • Grade XI</div>
+    <h1>The 100/100<br>Study Quest</h1>
+    <p class="sub">Your seven-day second-term preparation space. Enter your name to save your checklist, notes, and XP as you go.</p>
+    <form onsubmit="event.preventDefault();login()">
+      <label for="username">Your name</label>
+      <input id="username" placeholder="Enter your name" maxlength="40" autocomplete="name">
+      <div id="loginErr" class="login-err"></div>
+      <button id="loginBtn" type="submit" class="btn" style="width:100%">Get started →</button>
+    </form>
+    <p class="small" style="margin-top:14px;text-align:center">No password required. Use the same name anytime to pick up where you left off.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="brand">NSS <span>✦</span> STUDY QUEST</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button data-tab="home" class="active" onclick="show('home')">Dashboard</button>
+      <button data-tab="journey" onclick="show('journey')">7-day journey</button>
+      <button data-tab="subjects" onclick="show('subjects')">Subject guide</button>
+      <button data-tab="practice" onclick="show('practice')">Practice lab</button>
+    </nav>
+    <div class="userbar">
+      <span class="hello-text" id="hello">Learner</span>
+      <span class="xp-chip" id="topxp">0 XP</span>
+      <button class="signout-btn" onclick="logout()" title="Switch profile">Switch</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="home">
+      <div class="hero">
+        <div class="tagline">Your Second-Term Campaign • 7 Days</div>
+        <h1>Make every study session count.</h1>
+        <p>This is not a promise of guaranteed marks. It is a structured system for learning the listed syllabus, practising under time limits, finding weak areas and improving your exam performance one session at a time.</p>
+        <div class="hero-actions">
+          <button class="btn" onclick="openNextMission()">Begin my journey →</button>
+          <button class="btn outline" onclick="show('practice')">Try Practice Lab</button>
+        </div>
+      </div>
+
+      <div class="section grid">
+        <div class="card">
+          <div class="small">TOTAL XP EARNED</div>
+          <div class="metric" id="xp">0</div>
+          <div class="small">Earn 10 XP for each completed task.</div>
+        </div>
+        <div class="card">
+          <div class="small">TASKS COMPLETED</div>
+          <div class="metric" id="done">0 / 0</div>
+          <div class="progress"><i id="bar"></i></div>
+        </div>
+        <div class="card">
+          <div class="small">CURRENT LEVEL</div>
+          <div class="metric" id="level">Level 1</div>
+          <div class="small" id="nextlevel">100 XP to next level</div>
+        </div>
+      </div>
+
+      <div class="section two">
+        <div class="card">
+          <div class="section-head" style="margin-bottom:8px">
+            <div>
+              <h2>Today's mission</h2>
+              <p class="sub">Start with the next unfinished task.</p>
+            </div>
+            <span class="pill" id="todaypill">DAY 1</span>
+          </div>
+          <h3 id="missiontitle">Build your foundation</h3>
+          <p id="missiondesc" class="sub" style="margin-bottom:16px">Understand before memorising. Practise before moving on.</p>
+          <button class="btn ghost" onclick="openNextMission()">Open daily checklist →</button>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div class="small">YOUR STUDY RULE</div>
+            <div class="quote">Read actively. Close the book. Explain it in your own words. Then solve without looking.</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div class="streak">🔥 <b id="streak">0</b> <span class="small">completed tasks</span></div>
+            <div class="small" id="masteredSummary">0 cards mastered</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <h2>Your subjects</h2>
+            <p class="sub">Tap a subject to jump straight into its field guide.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <button class="subject physics" onclick="openSubject('PHYSICS')">
+            <div><h3>Physics</h3><p>Concepts, derivations, diagrams, graphs and numerical problem-solving.</p></div>
+            <div class="open-tag">Open guide →</div>
+          </button>
+          <button class="subject math" onclick="openSubject('MATHEMATICS')">
+            <div><h3>Mathematics</h3><p>Algebra, statistics, probability, geometry, vectors and calculus.</p></div>
+            <div class="open-tag">Open guide →</div>
+          </button>
+          <button class="subject english" onclick="openSubject('ENGLISH')">
+            <div><h3>English</h3><p>Language development, literature, comprehension and writing practice.</p></div>
+            <div class="open-tag">Open guide →</div>
+          </button>
+          <button class="subject nepali" onclick="openSubject('NEPALI')">
+            <div><h3>अनिवार्य नेपाली</h3><p>साहित्य, व्याकरण, बोध, रचना तथा व्यावहारिक लेखन।</p></div>
+            <div class="open-tag">निर्देशिका खोल्नुहोस् →</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="mutedbox">
+        <b>Important:</b> Chemistry and Computer Science are deliberately not included because their syllabus pages have not been supplied. Add them only after you provide those pages. The seven-day plan prioritises the four available syllabuses.
+      </div>
+    </section>
+
+    <section id="journey" class="hidden section">
+      <div class="section-head">
+        <div>
+          <h2>Your seven-day journey</h2>
+          <p class="sub">Repeatable daily routine: 6:00–9:00 AM and 7:00 PM onward. Core study is about 3 hours daily; use the rest of the evening for rest, homework or optional revision.</p>
+        </div>
+        <span class="pill">CHECKLIST + XP</span>
+      </div>
+      <div class="daytabs" id="daytabs"></div>
+      <div class="daypanel" id="daypanel"></div>
+    </section>
+
+    <section id="subjects" class="hidden section">
+      <div class="section-head">
+        <div>
+          <h2>Subject field guide</h2>
+          <p class="sub">What each syllabus heading means, what to learn inside it, and how to prepare it.</p>
+        </div>
+      </div>
+      <div class="guide-controls">
+        <div class="filter-bar" id="subjectFilters"></div>
+        <input id="guideSearch" class="search-input" type="search" placeholder="Search topics or keywords…" oninput="renderGuides()">
+      </div>
+      <div class="guide-list" id="guides"></div>
+    </section>
+
+    <section id="practice" class="hidden section">
+      <div class="section-head">
+        <div>
+          <h2>Practice lab</h2>
+          <p class="sub">Short retrieval practice. Answer first, then check the explanation.</p>
+        </div>
+        <span class="pill gold" id="bestQuizPill">Best quiz: —</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="pill">QUICK QUIZ</span>
+          <h3>Physics + Maths checkpoint</h3>
+          <div class="quiz-progress"><i id="quizBar"></i></div>
+          <div id="quiz"></div>
+          <div id="quizscore" class="small" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span class="pill">FLASHCARD</span>
+            <span class="small" id="flashMasteredCount">0 / 0 mastered</span>
+          </div>
+          <h3>Recall without notes</h3>
+          <div class="flash-wrap">
+            <div class="flash" id="flashCard" onclick="flip()" role="button" tabindex="0" aria-label="Flip flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flip()}">
+              <span class="flash-label" id="flashLabel">Question · Tap to reveal</span>
+              <strong id="flashtext">Tap to reveal a key idea.</strong>
+            </div>
+          </div>
+          <p class="small" id="flashcount" style="margin:6px 0">Card 1</p>
+          <div class="flash-actions">
+            <button class="btn ghost sm" onclick="prevFlash()">← Prev</button>
+            <button class="btn sm" onclick="nextFlash()">Next →</button>
+            <button class="btn ghost sm" id="masterBtn" onclick="toggleMastered()">☆ Master</button>
+            <button class="btn ghost sm" onclick="shuffleFlash()">Shuffle</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">FREE PRACTICE</span>
+          <h3>Use trusted learning sites</h3>
+          <p class="small" style="margin-bottom:12px">Use these for extra practice after your textbook examples. Match the level and topic before attempting questions.</p>
+          <a class="resource-link" href="https://www.khanacademy.org/math" target="_blank" rel="noopener">Khan Academy – Mathematics <span>↗</span></a>
+          <a class="resource-link" href="https://www.khanacademy.org/science/physics" target="_blank" rel="noopener">Khan Academy – Physics <span>↗</span></a>
+          <a class="resource-link" href="https://www.physicsandmathstutor.com/" target="_blank" rel="noopener">Physics &amp; Maths Tutor <span>↗</span></a>
+          <a class="resource-link" href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council – LearnEnglish <span>↗</span></a>
+          <p class="small" style="margin-top:12px">These are supplementary resources; your teacher's notes and prescribed textbook remain the main exam sources.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">NSS • THE 100/100 STUDY QUEST · Built for focused preparation, honest progress and calm consistency.</div>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <button data-tab="home" class="active" onclick="show('home')"><span>⌂</span>Home</button>
+  <button data-tab="journey" onclick="show('journey')"><span>☑</span>7 Days</button>
+  <button data-tab="subjects" onclick="show('subjects')"><span>▤</span>Guides</button>
+  <button data-tab="practice" onclick="show('practice')"><span>⚡</span>Practice</button>
+</nav>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+// ---------------------------------------------------------------------
+// Supabase Connection Config
+// ---------------------------------------------------------------------
+const DB_URL = "https://sdzrhtoyjstvenrrtqhv.supabase.co/rest/v1/";
+const DB_KEY = "sb_publishable_x-P3_mivGlr3fV-pG7Uo3A_s4BLqnsq";
+
+async function dbFetch(path, options = {}) {
+  const headers = {
+    apikey: DB_KEY,
+    Authorization: "Bearer " + DB_KEY,
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+  const res = await fetch(DB_URL + path, { ...options, headers });
+  if (!res.ok) {
+    throw new Error("Request failed: " + res.status);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+// ---------------------------------------------------------------------
+// Built-in Curriculum Data (hydrated from Supabase when available)
+// ---------------------------------------------------------------------
+let days = [
+  {
+    title:"Foundation: organise, measure and reason",
+    goal:"Set up your exam system and build confidence with core definitions and basic methods.",
+    blocks:[
+      ["6:00–6:15 AM","Set up your study desk. Write the exact topics you already know and the topics that feel difficult. Keep your textbook, class notes, calculator and a mistake notebook ready."],
+      ["6:15–7:15 AM","PHYSICS — Physical quantities. Learn physical quantity, SI base and derived units, dimensions and dimensional formulae. Practise dimensional analysis to check equations and derive relationships; note that dimensional correctness does not prove an equation is physically correct. Finish significant figures: counting rules, rounding and operations."],
+      ["7:15–8:15 AM","MATHEMATICS — Logic and set. Revise propositions, truth values, connectives, truth tables and implications. For sets, practise notation, subsets, universal and empty sets, union, intersection, complement, difference and Venn diagrams. Solve textbook examples before trying unseen questions."],
+      ["8:15–9:00 AM","ENGLISH — Language Development Units 1–4: Education & Humanity, Communication, Media and Society, History and Culture. Read the unit texts, identify the central idea, note unfamiliar vocabulary and answer comprehension questions in complete, concise sentences."],
+      ["7:00–7:30 PM","Recall test: write the key dimensional formulae and set identities from memory. Check your work and record every error."],
+      ["7:30–8:00 PM","NEPALI — साहित्य खण्ड: वीर पुर्खा र गाउँको माया। Read each text carefully, identify विषयवस्तु, भाव, सन्देश and important शब्दार्थ. Practise a short answer in your own words."]
+    ],
+    tasks:[
+      {key:"0-0",title:"Prepare a one-page syllabus map and mistake notebook.",xp:10},
+      {key:"0-1",title:"Complete dimensional formula and significant-figure practice.",xp:10},
+      {key:"0-2",title:"Solve set and logic textbook examples without copying.",xp:10},
+      {key:"0-3",title:"Read English Units 1–4 and write central ideas.",xp:10},
+      {key:"0-4",title:"Revise वीर पुर्खा and गाउँको माया with short answers.",xp:10},
+      {key:"0-5",title:"Do a 10-minute closed-book recall test.",xp:10}
+    ]
+  },
+  {
+    title:"Motion, algebra and literary understanding",
+    goal:"Move from definitions to worked problems and structured answers.",
+    blocks:[
+      ["6:00–6:15 AM","Review yesterday's mistakes without opening the answer key. Correct them in a different colour."],
+      ["6:15–7:15 AM","PHYSICS — Kinematics I. Distinguish distance from displacement and speed from velocity. Draw and interpret distance–time and velocity–time graphs, including slope and area meaning. Learn the equations of motion in a straight line, identify the known quantities and choose the correct equation before substituting."],
+      ["7:15–8:15 AM","MATHEMATICS — Polynomial equations and real numbers. Revise polynomial degree, roots and factor/remainder ideas from your class coverage. Practise solving polynomial equations using factorisation and the methods taught. For real numbers, review intervals, inequalities and properties included in your notes; show each algebraic step."],
+      ["8:15–9:00 AM","ENGLISH — Literature stories: The Selfish Giant, Oval Portrait and God Sees the Truth but Waits. For each, prepare setting, main characters, conflict, turning point, theme and message. Do not memorise a whole summary; practise explaining the story in your own words."],
+      ["7:00–7:30 PM","PHYSICS — Solve graph and straight-line motion numericals. Draw a small graph for each relevant question and include units in the final answer."],
+      ["7:30–8:00 PM","NEPALI — साहित्य: संस्कृतिको नयाँ यात्रा and योगमाया. Prepare the main idea, social or cultural context, character/central personality and message."]
+    ],
+    tasks:[
+      {key:"1-0",title:"Interpret at least four motion graphs.",xp:10},
+      {key:"1-1",title:"Solve a mixed set of straight-line motion numericals.",xp:10},
+      {key:"1-2",title:"Practise polynomial equation questions from class notes.",xp:10},
+      {key:"1-3",title:"Prepare story maps for the three English stories.",xp:10},
+      {key:"1-4",title:"Write two Nepali literature answers in your own words.",xp:10},
+      {key:"1-5",title:"Update the mistake notebook and retest errors.",xp:10}
+    ]
+  },
+  {
+    title:"Vectors, complex numbers and poetry",
+    goal:"Practise diagrams and symbolic methods carefully; build literature answers around evidence and meaning.",
+    blocks:[
+      ["6:00–6:15 AM","Quick retrieval: explain displacement, velocity and graph slope aloud without notes."],
+      ["6:15–7:15 AM","PHYSICS — Vectors. Distinguish scalar and vector quantities. Learn vector representation, magnitude and direction, triangle law and parallelogram law of vector addition with labelled diagrams. Resolve a vector into rectangular components; practise resultant magnitude and direction. Understand dot product and cross product, their formulae, angle dependence and physical/geometrical meaning."],
+      ["7:15–8:15 AM","MATHEMATICS — Complex numbers. Revise i, powers of i, real and imaginary parts, equality, addition, subtraction, multiplication and division. Practise conjugate, modulus and Argand-plane representation if included in your taught portion. Show algebraic working clearly."],
+      ["8:15–9:00 AM","ENGLISH — Literature: The Wish, The Civil Peace, Corona Says and A Red, Red Rose. For each, learn the central situation, speaker/characters, tone, imagery or symbolism, theme and message. Poetry answers should explain how a poetic device contributes to meaning."],
+      ["7:00–7:30 PM","PHYSICS — Work through component, resultant and dot/cross-product questions. Draw a diagram before calculation and check whether the answer is scalar or vector."],
+      ["7:30–8:00 PM","NEPALI — साहित्य: माया/मायालु, त्यो फोन कहाँला? and मेरो आँखो ताजा खबर (use the exact title/spelling in your textbook). Focus on पाठको सार, उद्देश्य, शब्दार्थ and likely short/long questions."]
+    ],
+    tasks:[
+      {key:"2-0",title:"Draw and explain both vector addition laws.",xp:10},
+      {key:"2-1",title:"Solve component and resultant problems.",xp:10},
+      {key:"2-2",title:"Complete complex-number operations practice.",xp:10},
+      {key:"2-3",title:"Prepare notes for the four English literature texts.",xp:10},
+      {key:"2-4",title:"Revise the listed Nepali literature texts from the textbook.",xp:10},
+      {key:"2-5",title:"Do a 15-minute mixed recall quiz.",xp:10}
+    ]
+  },
+  {
+    title:"Projectile motion, sequences and writing",
+    goal:"Connect concepts to exam-style questions and practise writing under a time limit.",
+    blocks:[
+      ["6:00–6:15 AM","Review vector diagrams and correct any sign or direction errors."],
+      ["6:15–7:15 AM","PHYSICS — Kinematics II. Study projectile motion assumptions, horizontal and vertical components, time of flight, maximum height and horizontal range. Practise identifying the launch angle and separating x- and y-direction motion. Then study relative velocity using clear direction diagrams and consistent sign conventions."],
+      ["7:15–8:15 AM","MATHEMATICS — Sequence and series. Identify sequences and patterns; revise arithmetic and geometric progressions, nth term and sum formulae as taught. Practise finding missing terms, common difference/ratio and sums. Then review functions up to 3.1: domain, codomain, range, notation, evaluation and basic graphs/representations from the prescribed text."],
+      ["8:15–9:00 AM","ENGLISH — Literature: All the World's a Stage, The Gift in Wartime, Sharing Tradition and How to Live Before You Die. Identify speaker, structure, central idea, tone, contrast, imagery and the author's purpose. Prepare paragraph answers with a topic sentence, explanation and a relevant detail."],
+      ["7:00–7:30 PM","ENGLISH — Writing practice. Choose one writing type from your class coverage (letter, essay, report, review, response or notice). Plan, write and check structure, relevance, grammar and word limit."],
+      ["7:30–8:00 PM","NEPALI — व्याकरण: व्यञ्जन वर्णको वर्गीकरण, वर्ण विन्यास and पदयोग. Review the rule, see textbook examples, then create your own examples."]
+    ],
+    tasks:[
+      {key:"3-0",title:"Solve projectile motion numericals with diagrams.",xp:10},
+      {key:"3-1",title:"Practise relative velocity questions.",xp:10},
+      {key:"3-2",title:"Complete AP/GP and sequence questions.",xp:10},
+      {key:"3-3",title:"Review functions up to section 3.1.",xp:10},
+      {key:"3-4",title:"Write one timed English response and self-check it.",xp:10},
+      {key:"3-5",title:"Practise the Nepali grammar topics listed.",xp:10}
+    ]
+  },
+  {
+    title:"Dynamics, statistics and prose analysis",
+    goal:"Strengthen high-value reasoning, formula selection and interpretation.",
+    blocks:[
+      ["6:00–6:15 AM","Formula recall: write the kinematics and vector formulae you remember, then verify."],
+      ["6:15–7:15 AM","PHYSICS — Dynamics. Learn inertia and its types/examples, Newton's three laws and their applications. Draw free-body diagrams and identify forces before using F=ma. Study impulse and its relation to change in momentum, then conservation of linear momentum and the conditions for applying it. Practise numerical problems with units."],
+      ["7:15–8:15 AM","MATHEMATICS — Statistics and probability. Study measures of dispersion from your taught notes: range, quartile deviation, mean deviation, variance and standard deviation where included. Learn the meaning and interpretation of skewness. For probability, revise sample space, events, complementary events and addition/multiplication rules covered in class; solve problems systematically."],
+      ["8:15–9:00 AM","ENGLISH — Literature: What I Require from Life and Trifles. For the essay, identify the writer's argument and supporting ideas. For the play, revise setting, characters, conflict, clues, dramatic irony and the theme. Practise explaining rather than retelling."],
+      ["7:00–7:30 PM","MATHEMATICS — Mixed practice: one question each from dispersion, skewness and probability. Mark every step and check calculations."],
+      ["7:30–8:00 PM","NEPALI — व्याकरण: शब्दकोशीय अनुक्रम, उखान/टुक्का र अनुकरणात्मक शब्द, पारिभाषिक/प्राविधिक शब्द and पदवर्ग. Use textbook examples and make a small self-test."]
+    ],
+    tasks:[
+      {key:"4-0",title:"Draw free-body diagrams for selected dynamics problems.",xp:10},
+      {key:"4-1",title:"Practise Newton's laws, impulse and momentum numericals.",xp:10},
+      {key:"4-2",title:"Solve dispersion and probability questions.",xp:10},
+      {key:"4-3",title:"Prepare a theme/character map for Trifles.",xp:10},
+      {key:"4-4",title:"Review Nepali grammar topics with examples.",xp:10},
+      {key:"4-5",title:"Retest the three most frequent mistakes.",xp:10}
+    ]
+  },
+  {
+    title:"Circular motion, heat, geometry and revision",
+    goal:"Cover the remaining major physics clusters and consolidate mathematics and language.",
+    blocks:[
+      ["6:00–6:15 AM","Choose five questions you previously got wrong and attempt them again without notes."],
+      ["6:15–7:15 AM","PHYSICS — Circular motion and thermal physics. Review angular displacement, angular velocity and angular acceleration; connect linear and angular quantities. Learn centripetal acceleration and force, level curved path and banked road. Review vertical circle and conical pendulum conceptually. Then revise linear, superficial and cubical expansion of solids, and real/apparent expansion of liquids."],
+      ["7:15–8:15 AM","MATHEMATICS — Analytic geometry and vectors. Revise straight-line forms, slope, intercepts, angle between lines and distance ideas covered in class. Study pair of straight lines and coordinates in space from your notes. Finish with vector magnitude, operations and geometric interpretation. Focus on solving representative textbook problems."],
+      ["8:15–9:00 AM","PHYSICS — Heat and heat flow. Revise specific heat capacity, calorimetry principle, Newton's law of cooling, latent heat of fusion/vaporisation, thermal conductivity and conduction/convection/radiation. Review black body and Stefan–Boltzmann law. Make a comparison chart of the three heat-transfer modes."],
+      ["7:00–7:30 PM","PHYSICS — Optics and electrostatics overview. Revise refraction at plane surfaces, prism and lens diagrams/formulae from class. Then revise electrostatic force, electric field, Gauss's law applications, potential, potential difference, electric energy and potential gradient."],
+      ["7:30–8:00 PM","NEPALI — बोध तथा रचना: practise one reading-comprehension passage and one writing task. Review वाक्य, उपसर्ग/प्रत्यय, समास/द्वित्व and the writing formats shown in your syllabus."]
+    ],
+    tasks:[
+      {key:"5-0",title:"Review circular motion concepts and key derivations.",xp:10},
+      {key:"5-1",title:"Practise thermal expansion and calorimetry problems.",xp:10},
+      {key:"5-2",title:"Revise heat transfer and Stefan–Boltzmann law.",xp:10},
+      {key:"5-3",title:"Review refraction and electrostatics diagrams/formulae.",xp:10},
+      {key:"5-4",title:"Solve representative straight-line, pair-line and space-coordinate questions.",xp:10},
+      {key:"5-5",title:"Complete one Nepali comprehension and one writing task.",xp:10}
+    ]
+  },
+  {
+    title:"Final rehearsal: test, repair and prepare",
+    goal:"Turn knowledge into marks through a timed mock, error repair and calm final review.",
+    blocks:[
+      ["6:00–6:15 AM","Prepare a quiet exam-style desk. Keep only the required materials and your formula/grammar summary sheets."],
+      ["6:15–7:15 AM","PHYSICS — Timed mixed test. Attempt questions from physical quantities, vectors, kinematics, dynamics, circular motion, thermal physics, optics and electrostatics. If a topic is weak, do not reread everything: identify the exact step where your understanding breaks and repair it from the textbook."],
+      ["7:15–8:15 AM","MATHEMATICS — Timed mixed test. Include algebra, complex numbers, sequence/series, functions, dispersion, skewness, probability, analytic geometry and vectors. Show full working, label final answers and reserve time to check signs and arithmetic."],
+      ["8:15–9:00 AM","ENGLISH + NEPALI — Rapid retrieval. Recite the central ideas and themes of the listed literature, revise grammar rules and writing formats, then answer one short comprehension question in each language."],
+      ["7:00–7:30 PM","Mark the mock honestly. Sort mistakes into concept error, formula/rule error, careless calculation and time-management error. Rework the incorrect questions from a blank page."],
+      ["7:30–8:00 PM","Pack exam materials and prepare a one-page last-look sheet. Stop heavy study at a sensible time and sleep adequately; a rested brain recalls more reliably."]
+    ],
+    tasks:[
+      {key:"6-0",title:"Complete a timed Physics mixed test.",xp:10},
+      {key:"6-1",title:"Complete a timed Mathematics mixed test.",xp:10},
+      {key:"6-2",title:"Review English literature and writing formats.",xp:10},
+      {key:"6-3",title:"Review Nepali literature, grammar and writing formats.",xp:10},
+      {key:"6-4",title:"Correct every mock-test error and retry it.",xp:10},
+      {key:"6-5",title:"Prepare exam materials and finish with a calm final review.",xp:10}
+    ]
+  }
+];
+
+let guides = [
+  {subject:"PHYSICS",title:"Physical quantities",content:"Start by distinguishing a physical quantity from its unit. Learn SI base quantities and common derived units, then practise writing dimensions in M, L, T and other base dimensions where needed. Dimensional analysis helps check homogeneity, convert units and obtain possible relations. It cannot determine dimensionless constants or prove that a formula is correct. Significant figures communicate measurement precision: learn how to count them, round correctly, and apply the rules for addition, subtraction, multiplication and division."},
+  {subject:"PHYSICS",title:"Vectors",content:"A scalar has magnitude only; a vector has magnitude and direction. Draw vectors with arrows and label the angle. For the triangle law, place the tail of the second vector at the head of the first; the resultant joins the first tail to the final head. For the parallelogram law, draw both vectors from one point and use the diagonal as resultant. Resolve vectors into perpendicular components before adding them. The dot product gives a scalar and uses cosine; the cross product gives a vector perpendicular to the plane and uses sine."},
+  {subject:"PHYSICS",title:"Kinematics",content:"Describe motion using position, distance, displacement, speed, velocity and acceleration. A distance–time graph's slope gives speed; a displacement–time graph's slope gives velocity; a velocity–time graph's slope gives acceleration and its signed area gives displacement. Learn the straight-line equations and check that the acceleration is constant before applying them. Projectile motion is analysed independently in horizontal and vertical directions. Relative velocity is found by vector subtraction, with directions stated clearly."},
+  {subject:"PHYSICS",title:"Dynamics",content:"Inertia is resistance to a change in motion and depends on mass. Newton's first law describes equilibrium/inertia, the second relates net force to rate of change of momentum, and the third describes equal and opposite interaction forces acting on different bodies. Draw a free-body diagram before calculating. Impulse equals change in momentum. Conservation of momentum applies to an isolated system when external resultant force/impulse is negligible."},
+  {subject:"PHYSICS",title:"Circular motion",content:"Angular displacement, angular velocity and angular acceleration describe rotational motion. For circular motion, centripetal acceleration points towards the centre and the required net centripetal force is inward. In a level curve, friction may provide this force; on a banked road, the normal force contributes. Vertical-circle questions require attention to the changing speed and radial force balance. A conical pendulum moves in a horizontal circle while its string traces a cone."},
+  {subject:"PHYSICS",title:"Thermal physics",content:"Linear, superficial and cubical expansion describe changes in length, area and volume with temperature. A liquid in an expanding vessel has apparent expansion different from its real expansion. Specific heat capacity links heat supplied to mass and temperature change; calorimetry uses energy balance. Latent heat changes state without changing temperature during the phase change. Heat transfers by conduction, convection and radiation. Newton's cooling law and Stefan–Boltzmann law describe particular cooling/radiation relationships."},
+  {subject:"PHYSICS",title:"Optics and electrostatics",content:"For refraction, use the normal, angles and refractive indices consistently. Practise plane-surface, prism and lens ray diagrams and the sign convention taught by your teacher. Electrostatics begins with Coulomb force and electric field. Gauss's law relates electric flux to enclosed charge and is most useful with symmetry. Electric potential is potential energy per unit charge; potential difference is work/charge. Potential gradient is related to electric field, with direction and sign treated carefully."},
+  {subject:"MATHEMATICS",title:"Logic, sets, polynomial equations and real numbers",content:"For logic, identify statements and truth values, then practise connectives, truth tables and implications. For sets, use clear notation and Venn diagrams to understand union, intersection, complement and difference. Polynomial equations require careful factorisation and checking roots by substitution. For real numbers, practise the exact interval, inequality and property methods used in class. Write a reason for each transformation rather than jumping between lines."},
+  {subject:"MATHEMATICS",title:"Complex numbers, sequences and functions",content:"Treat i as the number satisfying i² = −1 and simplify powers using the repeating cycle. Practise arithmetic, conjugates and modulus, and use the Argand plane to interpret real and imaginary parts. In sequences, identify the pattern before choosing AP or GP formulae; distinguish nth term from sum. For functions, understand input/output, domain, codomain and range, then evaluate and represent the functions in the taught portion up to section 3.1."},
+  {subject:"MATHEMATICS",title:"Statistics, skewness and probability",content:"Dispersion describes how spread out data are. Learn each measure's formula, calculation steps and interpretation from the prescribed chapter. Skewness describes asymmetry, so connect its sign and magnitude to the shape of a distribution as taught. Probability starts with a clearly defined sample space and event. Check whether events are mutually exclusive or independent before selecting a rule; do not apply an addition or multiplication formula automatically."},
+  {subject:"MATHEMATICS",title:"Analytic geometry and vectors",content:"A straight line can be described through slope, intercepts or point–slope information. Be fluent in converting between the forms taught in class. For pairs of straight lines, identify the condition or relationship the question asks for before applying a formula. Coordinates in space extend coordinate reasoning to three dimensions. Vector questions require correct component notation, magnitude and direction, not just memorised formulae."},
+  {subject:"ENGLISH",title:"Language development and literature",content:"For each language unit, read the passage for its central message, then identify supporting details, vocabulary in context and the writer's purpose. For each story, poem, essay or play, prepare a compact map: context, speaker/characters, situation, conflict or argument, important image/device, theme and message. A strong answer responds directly to the question, explains the idea and uses a relevant detail rather than retelling the whole text."},
+  {subject:"NEPALI",title:"साहित्य, व्याकरण र बोध/रचना",content:"साहित्य पढ्दा पाठको विषयवस्तु, भाव, सन्देश, पात्र वा वक्ता, सामाजिक/सांस्कृतिक सन्दर्भ र शब्दार्थ छुट्याउनुहोस्। व्याकरणमा नियम पढेपछि पाठ्यपुस्तकका उदाहरण हेर्नुहोस् र आफ्नै उदाहरण बनाएर अभ्यास गर्नुहोस्। बोध प्रश्नमा पहिले प्रश्नको माग बुझेर पाठबाट प्रमाण खोज्नुहोस्। रचना तथा व्यावहारिक लेखनमा ढाँचा, उद्देश्य, भाषा, अनुच्छेद क्रम र शुद्धतालाई प्राथमिकता दिनुहोस्।"}
+];
+
+let quiz = [
+  {q:"What does the slope of a velocity–time graph represent?",a:["Displacement","Acceleration","Force"],c:1,e:"The gradient is change in velocity divided by time, which is acceleration."},
+  {q:"The dot product of two vectors is a…",a:["Scalar","Vector perpendicular to both","Matrix"],c:0,e:"A·B = AB cos θ, which is a scalar."},
+  {q:"For constant acceleration, which equation is valid?",a:["v = u + at","F = mv²","P = VI"],c:0,e:"The first equation connects final velocity, initial velocity, acceleration and time."},
+  {q:"In an AP, the common difference is…",a:["Ratio of terms","Difference of consecutive terms","Product of terms"],c:1,e:"Subtract a term from the next term to find the common difference."},
+  {q:"The range of a function is…",a:["All possible inputs","Actual outputs","Every real number"],c:1,e:"The range is the set of outputs the function actually takes."},
+  {q:"A proposition is a sentence that…",a:["Has a truth value","Must be a question","Has no meaning"],c:0,e:"A proposition is declarative and can be true or false."}
+];
+
+let cards = [
+  {id:1,front:"What does dimensional homogeneity test?",back:"Whether dimensions on both sides of an equation agree."},
+  {id:2,front:"What is the triangle law of vector addition?",back:"Place vectors head-to-tail; join start to final head."},
+  {id:3,front:"What is impulse?",back:"Impulse equals the change in linear momentum."},
+  {id:4,front:"What is centripetal acceleration directed toward?",back:"The centre of the circular path."},
+  {id:5,front:"What does the area under a velocity-time graph give?",back:"Displacement over that time interval."},
+  {id:6,front:"What is the range of a function?",back:"The set of actual output values."},
+  {id:7,front:"What does dispersion measure?",back:"The spread of observations in a data set."},
+  {id:8,front:"What should a literature answer explain?",back:"The asked idea, its meaning and a relevant textual detail."}
+];
+
+// ---------------------------------------------------------------------
+// App State
+// ---------------------------------------------------------------------
+let user = localStorage.getItem("nss_user") || "";
+let profileId = localStorage.getItem("nss_profile_id") || "";
+let checks = JSON.parse(localStorage.getItem("nss_checks") || "{}");
+let notes = JSON.parse(localStorage.getItem("nss_notes") || "{}");
+let mastered = JSON.parse(localStorage.getItem("nss_mastered") || "{}");
+let bestQuiz = JSON.parse(localStorage.getItem("nss_best_quiz") || "null");
+
+let currentTab = "home";
+let currentSubject = "ALL";
+let day = 0;
+let qi = 0;
+let score = 0;
+let answeredCurrent = false;
+let quizFinished = false;
+let ci = 0;
+let flipped = false;
+let noteSaveTimer = null;
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[m]));
+}
+
+function saveLocal() {
+  localStorage.setItem("nss_user", user);
+  localStorage.setItem("nss_profile_id", profileId);
+  localStorage.setItem("nss_checks", JSON.stringify(checks));
+  localStorage.setItem("nss_notes", JSON.stringify(notes));
+  localStorage.setItem("nss_mastered", JSON.stringify(mastered));
+  if (bestQuiz) localStorage.setItem("nss_best_quiz", JSON.stringify(bestQuiz));
+}
+
+function calcXP() {
+  let total = 0;
+  days.forEach(d => d.tasks.forEach(t => { if (checks[t.key]) total += (t.xp || 10); }));
+  return total;
+}
+
+// ---------------------------------------------------------------------
+// Remote Sync Helpers (quietly keeps everything synced)
+// ---------------------------------------------------------------------
+async function ensureProfile(name) {
+  const clean = name.trim();
+  const existing = await dbFetch(`profiles?username=eq.${encodeURIComponent(clean)}&select=*`);
+  if (existing && existing.length > 0) {
+    await dbFetch(`profiles?id=eq.${existing[0].id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ last_active_at: new Date().toISOString() })
+    }).catch(() => {});
+    return existing[0];
+  }
+  const created = await dbFetch("profiles", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ username: clean, xp: calcXP() })
+  });
+  return Array.isArray(created) ? created[0] : created;
+}
+
+async function loadCurriculum() {
+  try {
+    const [dRows, bRows, tRows, gRows, qRows, fRows] = await Promise.all([
+      dbFetch("study_days?select=*&order=day_number.asc"),
+      dbFetch("study_blocks?select=*&order=day_number.asc,sort_order.asc"),
+      dbFetch("study_tasks?select=*&order=day_number.asc,sort_order.asc"),
+      dbFetch("subject_guides?select=*&order=sort_order.asc"),
+      dbFetch("quiz_questions?select=*&order=sort_order.asc"),
+      dbFetch("flashcards?select=*&order=sort_order.asc")
+    ]);
+
+    if (dRows && dRows.length > 0 && tRows && tRows.length > 0) {
+      days = dRows.map(d => ({
+        title: d.title,
+        goal: d.goal,
+        blocks: (bRows || []).filter(b => b.day_number === d.day_number).map(b => [b.time_slot, b.description]),
+        tasks: tRows.filter(t => t.day_number === d.day_number).map(t => ({
+          key: t.task_key,
+          title: t.title,
+          xp: t.xp_value || 10
+        }))
+      }));
+    }
+    if (gRows && gRows.length > 0) {
+      guides = gRows.map(g => ({ subject: g.subject, title: g.title, content: g.content }));
+    }
+    if (qRows && qRows.length > 0) {
+      quiz = qRows.map(q => ({
+        q: q.question,
+        a: Array.isArray(q.options) ? q.options : [],
+        c: q.correct_index,
+        e: q.explanation
+      }));
+    }
+    if (fRows && fRows.length > 0) {
+      cards = fRows.map(f => ({ id: f.id, front: f.front, back: f.back }));
+    }
+  } catch (e) {
+    // Gracefully continue with built-in content
+  }
+}
+
+async function loadUserProgress() {
+  if (!profileId) return;
+  try {
+    const [cRows, nRows, fRows, qRows] = await Promise.all([
+      dbFetch(`task_completions?profile_id=eq.${profileId}&select=task_key,completed`),
+      dbFetch(`study_notes?profile_id=eq.${profileId}&select=day_number,note_text`),
+      dbFetch(`flashcard_progress?profile_id=eq.${profileId}&select=flashcard_id,mastered`),
+      dbFetch(`quiz_attempts?profile_id=eq.${profileId}&select=score,total&order=score.desc&limit=1`)
+    ]);
+    if (Array.isArray(cRows)) {
+      const remoteChecks = {};
+      cRows.forEach(r => { if (r.completed) remoteChecks[r.task_key] = true; });
+      checks = remoteChecks;
+    }
+    if (Array.isArray(nRows)) {
+      const remoteNotes = {};
+      nRows.forEach(r => { remoteNotes[r.day_number] = r.note_text || ""; });
+      notes = remoteNotes;
+    }
+    if (Array.isArray(fRows)) {
+      const remoteMastered = {};
+      fRows.forEach(r => { if (r.mastered) remoteMastered[r.flashcard_id] = true; });
+      mastered = remoteMastered;
+    }
+    if (Array.isArray(qRows) && qRows.length > 0) {
+      bestQuiz = { score: qRows[0].score, total: qRows[0].total };
+    }
+    saveLocal();
+  } catch (e) {
+    // Keep cached state if temporarily unreachable
+  }
+}
+
+async function syncTask(taskKey, completed) {
+  if (!profileId) return;
+  try {
+    await dbFetch("task_completions?on_conflict=profile_id,task_key", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({
+        profile_id: profileId,
+        task_key: taskKey,
+        completed,
+        completed_at: new Date().toISOString()
+      })
+    });
+    await dbFetch(`profiles?id=eq.${profileId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ xp: calcXP(), last_active_at: new Date().toISOString() })
+    });
+  } catch (e) {}
+}
+
+async function syncNote(dayIndex, text) {
+  if (!profileId) return;
+  try {
+    await dbFetch("study_notes?on_conflict=profile_id,day_number", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({
+        profile_id: profileId,
+        day_number: dayIndex + 1,
+        note_text: text
+      })
+    });
+  } catch (e) {}
+}
+
+async function syncMastered(cardId, isMastered) {
+  if (!profileId) return;
+  try {
+    await dbFetch("flashcard_progress?on_conflict=profile_id,flashcard_id", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({
+        profile_id: profileId,
+        flashcard_id: cardId,
+        mastered: isMastered
+      })
+    });
+  } catch (e) {}
+}
+
+async function syncQuizAttempt(finalScore, total) {
+  if (!profileId) return;
+  try {
+    await dbFetch("quiz_attempts", {
+      method: "POST",
+      body: JSON.stringify({
+        profile_id: profileId,
+        score: finalScore,
+        total
+      })
+    });
+  } catch (e) {}
+}
+
+// ---------------------------------------------------------------------
+// Auth & Boot
+// ---------------------------------------------------------------------
+async function login() {
+  const input = document.getElementById("username");
+  const err = document.getElementById("loginErr");
+  const btn = document.getElementById("loginBtn");
+  const n = input.value.trim();
+
+  if (!n) {
+    err.textContent = "Please enter your name.";
+    input.focus();
+    return;
+  }
+  err.textContent = "";
+  btn.disabled = true;
+  btn.textContent = "Opening your space…";
+
+  user = n;
+  try {
+    const profile = await ensureProfile(n);
+    if (profile && profile.id) {
+      profileId = profile.id;
+    }
+  } catch (e) {
+    // Allow entry even if offline
+  }
+
+  saveLocal();
+  await boot();
+  btn.disabled = false;
+  btn.textContent = "Get started →";
+}
+
+function logout() {
+  localStorage.removeItem("nss_user");
+  localStorage.removeItem("nss_profile_id");
+  user = "";
+  profileId = "";
+  checks = {};
+  notes = {};
+  mastered = {};
+  bestQuiz = null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("username").value = "";
+  document.getElementById("username").focus();
+}
+
+async function boot() {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("hello").textContent = "Hi, " + user;
+
+  // Render immediately from built-in / cached state
+  renderAll();
+
+  // Quietly refresh curriculum & user progress
+  await loadCurriculum();
+  if (user && !profileId) {
+    try {
+      const p = await ensureProfile(user);
+      if (p && p.id) {
+        profileId = p.id;
+        saveLocal();
+      }
+    } catch (e) {}
+  }
+  await loadUserProgress();
+  renderAll();
+}
+
+function renderAll() {
+  renderTabs();
+  renderDay();
+  renderSubjectFilters();
+  renderGuides();
+  renderQuiz();
+  renderFlash();
+  update();
+}
+
+if (user) {
+  boot();
+}
+
+// ---------------------------------------------------------------------
+// Navigation
+// ---------------------------------------------------------------------
+function show(id) {
+  currentTab = id;
+  ["home","journey","subjects","practice"].forEach(x => {
+    document.getElementById(x).classList.toggle("hidden", x !== id);
+  });
+  document.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getNextUnfinishedDay() {
+  const idx = days.findIndex(d => d.tasks.some(t => !checks[t.key]));
+  return idx < 0 ? days.length - 1 : idx;
+}
+
+function openNextMission() {
+  day = getNextUnfinishedDay();
+  renderTabs();
+  renderDay();
+  show("journey");
+}
+
+function openSubject(subject) {
+  currentSubject = subject;
+  renderSubjectFilters();
+  renderGuides();
+  show("subjects");
+}
+
+// ---------------------------------------------------------------------
+// 7-Day Journey
+// ---------------------------------------------------------------------
+function renderTabs() {
+  document.getElementById("daytabs").innerHTML = days.map((d, i) => {
+    const doneCount = d.tasks.filter(t => checks[t.key]).length;
+    const allDone = doneCount === d.tasks.length && d.tasks.length > 0;
+    return `<button class="${i === day ? "active" : ""} ${allDone ? "done" : ""}" onclick="selectDay(${i})">
+      DAY ${i + 1} <span class="badge">${allDone ? "✓" : doneCount + "/" + d.tasks.length}</span>
+    </button>`;
+  }).join("");
+}
+
+function selectDay(i) {
+  day = i;
+  renderTabs();
+  renderDay();
+}
+
+function renderDay() {
+  const d = days[day];
+  const doneCount = d.tasks.filter(t => checks[t.key]).length;
+  const pct = d.tasks.length ? (doneCount / d.tasks.length) * 100 : 0;
+  const currentNote = notes[day + 1] || "";
+
+  document.getElementById("daypanel").innerHTML = `
+    <span class="pill">DAY ${day + 1} OF ${days.length}</span>
+    <h3>${esc(d.title)}</h3>
+    <p class="sub">${esc(d.goal)}</p>
+    <div class="quote">Today's method: understand the idea, study a worked example, solve independently, then explain the method without looking.</div>
+
+    <h4 style="font-size:1.05rem;margin:22px 0 8px;color:var(--navy)">Your timetable</h4>
+    ${d.blocks.map(b => `<div class="schedule"><div class="time">${esc(b[0])}</div><p>${esc(b[1])}</p></div>`).join("")}
+
+    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:26px">
+      <h4 style="font-size:1.05rem;margin:0;color:var(--navy)">Completion checklist <span class="xp">+10 XP each</span></h4>
+      <span class="small">${doneCount} of ${d.tasks.length} completed</span>
+    </div>
+    <p class="small" style="margin:4px 0 10px">Tick a task only after you have genuinely completed it.</p>
+    ${d.tasks.map(t => {
+      const checked = !!checks[t.key];
+      return `<div class="checkrow ${checked ? "checked" : ""}">
+        <input type="checkbox" id="c${esc(t.key)}" ${checked ? "checked" : ""} onchange="toggle('${esc(t.key)}',this.checked)">
+        <label for="c${esc(t.key)}">
+          <strong>${esc(t.title)}</strong>
+          <small>${checked ? "Completed • +10 XP earned" : "Mark complete when finished"}</small>
+        </label>
+      </div>`;
+    }).join("")}
+    <div class="progress" style="margin-top:16px"><i style="width:${pct}%"></i></div>
+
+    <div class="note-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <strong style="font-size:.95rem;color:var(--navy)">Mistake &amp; revision notes (Day ${day + 1})</strong>
+        <span class="small" id="noteStatus">Auto-saved</span>
+      </div>
+      <textarea id="dayNote" placeholder="Jot down tricky formulas, errors to retest, or questions for your teacher…" oninput="handleNoteInput(this.value)">${esc(currentNote)}</textarea>
+    </div>
+  `;
+}
+
+function toggle(key, v) {
+  checks[key] = v;
+  saveLocal();
+  renderTabs();
+  renderDay();
+  update();
+  syncTask(key, v);
+  toast(v ? "+10 XP — task completed!" : "Task unchecked — XP adjusted.");
+}
+
+function handleNoteInput(val) {
+  notes[day + 1] = val;
+  saveLocal();
+  const status = document.getElementById("noteStatus");
+  if (status) status.textContent = "Saving…";
+  clearTimeout(noteSaveTimer);
+  const dIdx = day;
+  noteSaveTimer = setTimeout(async () => {
+    await syncNote(dIdx, val);
+    const s = document.getElementById("noteStatus");
+    if (s) s.textContent = "Saved";
+  }, 600);
+}
+
+// ---------------------------------------------------------------------
+// Dashboard Stats
+// ---------------------------------------------------------------------
+function update() {
+  const total = days.reduce((n, d) => n + d.tasks.length, 0);
+  const done = Object.values(checks).filter(Boolean).length;
+  const xp = calcXP();
+  const pct = total ? (done / total) * 100 : 0;
+
+  document.getElementById("xp").textContent = xp;
+  document.getElementById("topxp").textContent = xp + " XP";
+  document.getElementById("done").textContent = done + " / " + total;
+  document.getElementById("bar").style.width = pct + "%";
+  document.getElementById("level").textContent = "Level " + (Math.floor(xp / 100) + 1);
+  document.getElementById("nextlevel").textContent = (100 - (xp % 100)) + " XP to next level";
+  document.getElementById("streak").textContent = done;
+
+  const masteredCount = cards.filter(c => mastered[c.id]).length;
+  document.getElementById("masteredSummary").textContent = masteredCount + " / " + cards.length + " cards mastered";
+
+  const k = getNextUnfinishedDay();
+  document.getElementById("todaypill").textContent = "DAY " + (k + 1);
+  document.getElementById("missiontitle").textContent = days[k].title;
+  document.getElementById("missiondesc").textContent = days[k].goal;
+
+  const bestPill = document.getElementById("bestQuizPill");
+  if (bestPill) {
+    bestPill.textContent = bestQuiz ? `Best quiz: ${bestQuiz.score} / ${bestQuiz.total}` : "Best quiz: —";
+  }
+}
+
+// ---------------------------------------------------------------------
+// Subject Field Guides
+// ---------------------------------------------------------------------
+function pillClassFor(subject) {
+  if (subject === "MATHEMATICS") return "blue";
+  if (subject === "ENGLISH") return "rose";
+  if (subject === "NEPALI") return "";
+  return "gold";
+}
+
+function renderSubjectFilters() {
+  const labels = {
+    ALL: "All subjects",
+    PHYSICS: "Physics",
+    MATHEMATICS: "Mathematics",
+    ENGLISH: "English",
+    NEPALI: "नेपाली"
+  };
+  document.getElementById("subjectFilters").innerHTML = Object.keys(labels).map(key =>
+    `<button class="filter-btn ${currentSubject === key ? "active" : ""}" onclick="setSubjectFilter('${key}')">${labels[key]}</button>`
+  ).join("");
+}
+
+function setSubjectFilter(subj) {
+  currentSubject = subj;
+  renderSubjectFilters();
+  renderGuides();
+}
+
+function renderGuides() {
+  const term = (document.getElementById("guideSearch").value || "").trim().toLowerCase();
+  const filtered = guides.filter(g => {
+    const matchSubj = currentSubject === "ALL" || g.subject === currentSubject;
+    const matchText = !term || g.title.toLowerCase().includes(term) || g.content.toLowerCase().includes(term) || g.subject.toLowerCase().includes(term);
+    return matchSubj && matchText;
+  });
+
+  if (filtered.length === 0) {
+    document.getElementById("guides").innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">No matching topics found. Try clearing your search.</div>`;
+    return;
+  }
+
+  document.getElementById("guides").innerHTML = filtered.map(g => `
+    <article class="card lesson">
+      <div><span class="pill ${pillClassFor(g.subject)}">${esc(g.subject)}</span></div>
+      <h3>${esc(g.title)}</h3>
+      <p>${esc(g.content)}</p>
+    </article>
+  `).join("");
+}
+
+// ---------------------------------------------------------------------
+// Practice Lab: Quiz
+// ---------------------------------------------------------------------
+function renderQuiz() {
+  const bar = document.getElementById("quizBar");
+  const container = document.getElementById("quiz");
+  const scoreEl = document.getElementById("quizscore");
+
+  if (!quiz.length) {
+    container.innerHTML = `<p class="small">No quiz questions available yet.</p>`;
+    return;
+  }
+
+  if (quizFinished) {
+    bar.style.width = "100%";
+    const pct = Math.round((score / quiz.length) * 100);
+    container.innerHTML = `
+      <div style="text-align:center;padding:10px 0 6px">
+        <div class="metric" style="color:${pct >= 70 ? "#127d6d" : "var(--navy)"}">${score} / ${quiz.length}</div>
+        <p class="sub">${pct >= 80 ? "Strong recall! Keep revising weak spots." : pct >= 50 ? "Solid start. Review the explanations and try again." : "Good checkpoint. Revisit the field guide and retry."}</p>
+        <button class="btn sm" style="margin-top:10px" onclick="restartQuiz()">Retry quiz →</button>
+      </div>
+    `;
+    scoreEl.textContent = "";
+    return;
+  }
+
+  const q = quiz[qi];
+  bar.style.width = ((qi / quiz.length) * 100) + "%";
+  answeredCurrent = false;
+
+  container.innerHTML = `
+    <div class="quizq">
+      <b>${qi + 1} of ${quiz.length}. ${esc(q.q)}</b>
+      ${q.a.map((a, i) => `<button onclick="answer(${i})">${String.fromCharCode(65 + i)}. ${esc(a)}</button>`).join("")}
+      <div id="explain"></div>
+    </div>
+    <button id="nextQBtn" class="btn ghost sm" onclick="nextQ()" disabled style="opacity:.5">Next question →</button>
+  `;
+  scoreEl.textContent = `Score so far: ${score} / ${quiz.length}`;
+}
+
+function answer(i) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+  const q = quiz[qi];
+  const bs = document.querySelectorAll("#quiz .quizq button");
+  bs.forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.c) b.classList.add("correct");
+    else if (j === i) b.classList.add("wrong");
+  });
+  if (i === q.c) score++;
+  document.getElementById("explain").innerHTML = `<div class="explain-box">${esc(q.e)}</div>`;
+  document.getElementById("quizscore").textContent = `Score so far: ${score} / ${quiz.length}`;
+  const nextBtn = document.getElementById("nextQBtn");
+  if (nextBtn) {
+    nextBtn.disabled = false;
+    nextBtn.style.opacity = "1";
+    nextBtn.textContent = qi === quiz.length - 1 ? "Finish quiz →" : "Next question →";
+  }
+}
+
+function nextQ() {
+  if (qi === quiz.length - 1) {
+    quizFinished = true;
+    if (!bestQuiz || score >= bestQuiz.score) {
+      bestQuiz = { score, total: quiz.length };
+      saveLocal();
+    }
+    syncQuizAttempt(score, quiz.length);
+    update();
+    renderQuiz();
+    return;
+  }
+  qi++;
+  renderQuiz();
+}
+
+function restartQuiz() {
+  qi = 0;
+  score = 0;
+  quizFinished = false;
+  renderQuiz();
+}
+
+// ---------------------------------------------------------------------
+// Practice Lab: Flashcards
+// ---------------------------------------------------------------------
+function renderFlash() {
+  if (!cards.length) return;
+  const card = cards[ci];
+  const el = document.getElementById("flashCard");
+  const isM = !!mastered[card.id];
+  flipped = false;
+  el.classList.remove("flipped");
+  document.getElementById("flashLabel").textContent = "Question · Tap to reveal";
+  document.getElementById("flashtext").textContent = card.front;
+  document.getElementById("flashcount").textContent = `Card ${ci + 1} of ${cards.length}`;
+  document.getElementById("masterBtn").textContent = isM ? "★ Mastered" : "☆ Master";
+  const mCount = cards.filter(c => mastered[c.id]).length;
+  document.getElementById("flashMasteredCount").textContent = `${mCount} / ${cards.length} mastered`;
+}
+
+function flip() {
+  if (!cards.length) return;
+  const card = cards[ci];
+  const el = document.getElementById("flashCard");
+  flipped = !flipped;
+  el.classList.toggle("flipped", flipped);
+  document.getElementById("flashLabel").textContent = flipped ? "Answer · Tap for question" : "Question · Tap to reveal";
+  document.getElementById("flashtext").textContent = flipped ? card.back : card.front;
+}
+
+function nextFlash() {
+  ci = (ci + 1) % cards.length;
+  renderFlash();
+}
+
+function prevFlash() {
+  ci = (ci - 1 + cards.length) % cards.length;
+  renderFlash();
+}
+
+function shuffleFlash() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  ci = 0;
+  renderFlash();
+  toast("Flashcards shuffled.");
+}
+
+function toggleMastered() {
+  if (!cards.length) return;
+  const card = cards[ci];
+  const nextVal = !mastered[card.id];
+  mastered[card.id] = nextVal;
+  saveLocal();
+  renderFlash();
+  update();
+  syncMastered(card.id, nextVal);
+  toast(nextVal ? "Marked as mastered!" : "Removed from mastered.");
+}
+
+// ---------------------------------------------------------------------
+// Toast
+// ---------------------------------------------------------------------
+let toastTimer = null;
+function toast(s) {
+  const t = document.getElementById("toast");
+  t.textContent = s;
+  t.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add("hidden"), 1900);
+}
+</script>
+</body>
+</html>
